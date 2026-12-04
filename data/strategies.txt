@@ -1,0 +1,25 @@
+# Strategy Descriptions for War Games
+
+1. The Pacifist
+	Always choose peace
+
+2. The Warmonger
+	Always choose war 
+
+3. The CopyCat
+	Start by choosing peace, then repeat whatever the opponent did last time
+
+4. Two Strikes
+	Choose peace until attacked twice, then attack forever
+
+5. The Forgiver
+	Attack only if the opponent attacked in BOTH previous turns
+
+6. The Raidor
+	Attack every 5th round, else choose peace
+
+7. The Optimizer
+	Repeat your last decision if you gained more than 1 prosperity - otherwise shift
+
+8. The endgamer
+	Do copycat for 95 rounds, then attack for the final 5 
