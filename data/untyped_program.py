@@ -25,12 +25,12 @@ def get_score_from_submission_type(submission_type:int)->float:
         return 0.0
 
 
-def check_if_name_is_valid(name:string)->bool:
+def check_if_name_is_valid(name:str)->bool:
     """Check if the student's name is valid (non-empty and contains only letters)"""
     return len(name) > 0 and name.isalpha()
 
 
-def process_student(student_name:string, grades:float, submission_type:int)->float,float,int,bool,string:
+def process_student(student_name:str, grades:float, submission_type:int)->tuple[float,float,int,bool,str]:
     """Process a student's submission to calculate score, class, and description."""
     average_score = calculate_average_grade(grades)
     submission_score = get_score_from_submission_type(submission_type)
@@ -41,7 +41,7 @@ def process_student(student_name:string, grades:float, submission_type:int)->flo
 
 
 def is_top_student(
-    average_score:float, grade_class:float, submission_score:int, name_valid:bool, student_name:string
+    average_score:float, grade_class:float, submission_score:int, name_valid:bool, student_name:str
 )->bool:
     """Determine and return the top student based on criteria."""
     if name_valid and grade_class >= 8 and average_score * submission_score >= 70:
