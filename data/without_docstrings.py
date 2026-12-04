@@ -37,6 +37,9 @@ def summarize_measurements(
     since a baby number of data points do not make good statistics.
 
 
+    raises
+    no measurements, scale not positive nor finite, background not finite, negetive maximun value
+
     example
 
     i put those values:
@@ -103,6 +106,32 @@ def detect_signal_events(
     min_hits: int = 2,
     max_gap: int = 0,
 ) -> list[tuple[int, int, float]]:
+
+    """
+    Describtion
+    This function takes a list of data signals. it sorts them into events where the signal is bigger than a threshold.
+    It can allow small breaks between the big data signals, but is overall counting close signals that are big enough.
+    It returns the events that are valid under those requirements.
+
+    Args
+    Signal is your list of data signals, can be from a detector.  must actually have data
+    threshold is the minimum value a siganl has to be in order to be counted as valid. must be positive.
+    min hits is the minimun of hits for something to be called an event.  must be positive
+    max gap is the biggest break between the hits before its no longer in the same event. must be positive
+
+    returns
+    it returns a list of all the recorded events, their start index, end index and peak within the event.
+    
+    Raises 
+    min hits and max_gap must be positive, otherwise the will be an error
+
+    example
+    if i put in signal = [1, 2, 8, 9, 2, 3, 10, 11, 1], threshold=5, min_hits=2 and max_gap=0 i wil get [(2, 4, 9), (6, 8, 11)] as a result
+
+
+    
+    """
+
 
     if min_hits < 1:
         raise ValueError("min_hits must be positive")
