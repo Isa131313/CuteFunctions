@@ -8,6 +8,47 @@ def summarize_measurements(
     max_abs_value: float | None = None,
 ) -> tuple[float, float, int]:
 
+    """
+    Describtion
+    This function finds the mean, variance and number of approved measurements. 
+    First it tests if the values are postive anf finitite, 
+    if the backgroup is finite and other data checks. then it calculates each value, 
+    scales them and subtracts the background. Also it throws out bad data points.
+      
+    Args
+    First parameter is your list with data. any lenght can be used, but the function
+    will complain if the list is empty.
+
+    Second is background. This has to be finite to avoid an error. The default is 0, 
+    so if you dont set it, it will just be 0. very cute and easy
+
+    Third is scale. This must be positive and finite, and the default is 1.
+
+    Fourth and last is the max value of the data set. This is smart so you can filter bad data from 
+    for example noise. Default is 0, so it doesnt filter anything unless you set it. 
+
+    Returns
+    first is the mean value of all valid data points. bad data points are not part of this mean, and it
+    will be scaled accordingly to your scale. 
+    
+    Second is the variance of valid data points. again, this is scaled.
+
+    third is thr number of valid data points. this number gives you a great idea of how good your statistics are
+    since a baby number of data points do not make good statistics.
+
+
+    example
+
+    i put those values:
+    readings=[5,3,8,11,2]
+    background=1
+    scal3=2
+    max_abs_value=10
+
+    the return will be 4.5 , 5.25 and 4
+          
+      """
+
     if not readings:
         raise ValueError("No measurements provided")
 
@@ -41,6 +82,19 @@ def summarize_measurements(
     variance = sum((value - mean) ** 2 for value in processed) / len(processed)
 
     return mean, sqrt(variance), len(processed)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def detect_signal_events(
