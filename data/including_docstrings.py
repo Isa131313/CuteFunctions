@@ -1,6 +1,9 @@
 from math import isfinite, sqrt
 
 
+#First i will look at the code and see what it is actually doing. I also tested it with some data, to see hoe it worked
+#then i will write this information as well as raises and other information. hard to write pseudocode to
+
 def summarize_measurements(
     readings: list[float],
     background: float = 0.0,

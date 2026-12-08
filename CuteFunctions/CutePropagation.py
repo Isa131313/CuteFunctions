@@ -9,4 +9,4 @@ sigma=()
 
 
 def propagate(dist, mean, uncert, func, samples ):
-    h=1
+    
