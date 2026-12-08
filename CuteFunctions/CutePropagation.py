@@ -5,7 +5,6 @@
 
 from _collections_abc import Callable
 import numpy as np
-values=(dist,mean, sigma)
 
 
 def propagate(values:list[list], func:callable, n_samples:int )-> tuple[list,float,float]:
@@ -31,24 +30,25 @@ def propagate(values:list[list], func:callable, n_samples:int )-> tuple[list,flo
 
 
     """
+    rng=np.random.default_rng(42)
     sample_tot=[]
     for i in range (len(values)):
         if values[i][0]=="gauss":
             sample = rng.normal(loc=values[i][1], scale=values[i][2], size=n_samples)
-            sample=sample[i].tolist()
+           
 
         if values[i][0]=="poisson":
             sample =rng.poisson(lam=values[i][1], size=n_samples)
-            sample=sample[i].tolist()
+            
 
         if values[i][0]=="constant":
             sample=np.ones(n_samples)*values[i][1]
-            sample=sample[i].tolist()
 
         if values[i][0]=="empirical":
-            sample=rng.choice(list[1:], size=n_samples)
-            sample=sample.tolist()
+            sample=rng.choice(list[i][1], size=n_samples)
         sample_tot.append(sample)
+        
+    #print(sample_tot)
 
     final_value=func(*sample_tot)
     new_mean=np.mean(final_value)
