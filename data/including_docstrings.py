@@ -13,9 +13,9 @@ def summarize_measurements(
 
     """
     Describtion
-    This function finds the mean, variance and number of approved measurements. 
+    This function finds the mean, error on the mean and number of approved measurements. 
     First it tests if the values are postive anf finitite, 
-    if the backgroup is finite and other data checks. then it calculates each value, 
+    if the backgroup is finite and other data checks, then it calculates each value, 
     scales them and subtracts the background. Also it throws out bad data points.
       
     Args
@@ -28,11 +28,11 @@ def summarize_measurements(
     Third is scale. This must be positive and finite, and the default is 1.
 
     Fourth and last is the max value of the data set. This is smart so you can filter bad data from 
-    for example noise. Default is 0, so it doesnt filter anything unless you set it. 
+    for example noise. Default is none, so it doesnt filter anything unless you set it. 
 
     Returns
     first is the mean value of all valid data points. bad data points are not part of this mean, and it
-    will be scaled accordingly to your scale. 
+    will be scaled accordingly to your scale.
     
     Second is the variance of valid data points. again, this is scaled.
 
@@ -48,7 +48,7 @@ def summarize_measurements(
     i put those values:
     readings=[5,3,8,11,2]
     background=1
-    scal3=2
+    scale=2
     max_abs_value=10
 
     the return will be 4.5 , 5.25 and 4

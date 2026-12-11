@@ -46,6 +46,10 @@ def propagate(values:list[list], func:callable, n_samples:int )-> tuple[list,flo
 
         if values[i][0]=="empirical":
             sample=rng.choice(list[i][1], size=n_samples)
+
+        if if values[i][0]=="random": 
+            sample=random.uniform(values[i][1],values[i][2], 10,n_samples)
+
         sample_tot.append(sample)
         
     #print(sample_tot)
