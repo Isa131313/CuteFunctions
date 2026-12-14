@@ -5,7 +5,7 @@
 # EARLY = 4
 
 
-def calculate_average_grade(grades:float)->float:
+def calculate_average_grade(grades:list[float])->float:
     """Calculate the average grade from a list of student grades."""
     if not grades:
         return 0.0
@@ -30,7 +30,7 @@ def check_if_name_is_valid(name:str)->bool:
     return len(name) > 0 and name.isalpha()
 
 
-def process_student(student_name:str, grades:float, submission_type:int)->tuple[float,float,int,bool,str]:
+def process_student(student_name:str, grades:list[float], submission_type:int)->tuple[float,int,float,bool,str]:
     """Process a student's submission to calculate score, class, and description."""
     average_score = calculate_average_grade(grades)
     submission_score = get_score_from_submission_type(submission_type)
@@ -41,7 +41,7 @@ def process_student(student_name:str, grades:float, submission_type:int)->tuple[
 
 
 def is_top_student(
-    average_score:float, grade_class:float, submission_score:int, name_valid:bool, student_name:str
+    average_score:float, grade_class:int, submission_score:float, name_valid:bool, student_name:str
 )->bool:
     """Determine and return the top student based on criteria."""
     if name_valid and grade_class >= 8 and average_score * submission_score >= 70:

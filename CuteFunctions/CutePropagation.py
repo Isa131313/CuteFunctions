@@ -5,6 +5,7 @@
 
 from _collections_abc import Callable
 import numpy as np
+import random
 
 
 def propagate(values:list[list], func:callable, n_samples:int )-> tuple[list,float,float]:
@@ -45,14 +46,14 @@ def propagate(values:list[list], func:callable, n_samples:int )-> tuple[list,flo
             sample=np.ones(n_samples)*values[i][1]
 
         if values[i][0]=="empirical":
-            sample=rng.choice(list[i][1], size=n_samples)
+            sample = rng.uniform(values[i][1], values[i][2], n_samples)
 
-        if if values[i][0]=="random": 
-            sample=random.uniform(values[i][1],values[i][2], 10,n_samples)
+        if values[i][0]=="random": 
+           sample = np.random.uniform(values[i][1], values[i][2], n_samples)
 
         sample_tot.append(sample)
         
-    #print(sample_tot)
+   
 
     final_value=func(*sample_tot)
     new_mean=np.mean(final_value)
