@@ -98,6 +98,33 @@ def propagate(
         - An array of propagated values.
         - The mean of the propagated values.
         - The standard deviation of the propagated values.
+
+    Raises:
+    NotImplementedError:
+        If an input object inherits from RandomInput but does not
+        implement its own sample() method.
+
+    TypeError:
+        If the inputs or function cannot be used as expected.
+
+    ValueError:
+        If n_samples is not a valid positive number of samples.
+
+        Examples:
+    >>> def add(x, y):
+    ...     return x + y
+
+    >>> inputs = [Normal(10, 2), Uniform(0, 5)]
+    >>> results, mean, std = propagate(inputs, add, 100000)
+
+    >>> print(round(mean, 1))
+    12.5
+
+    >>> print(round(std, 1))
+    2.5
+
+    
+
     """
 
     rng = np.random.default_rng(42)
